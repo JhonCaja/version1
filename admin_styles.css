@@ -1,0 +1,131 @@
+/* ========================================= */
+/* ADICIONES EN :root para colores */
+/* ========================================= */
+:root {
+    /* Define el azul oscuro para el header fijo, si no lo tienes */
+    --navbar-blue: #0b1a3d; 
+}
+
+
+/* ========================================= */
+/* MEDIA QUERY PARA VISTA MÓVIL (hasta 1023px, el breakpoint 'lg' de Tailwind) */
+/* ========================================= */
+@media (max-width: 1023px) {
+
+    /* --- 1. HEADER FIJO Y OFFSET --- */
+    
+    /* Mostrar el contenido del sidebar en una barra fija superior (Header Azul) */
+    .top-nav-mobile { /* Asumo esta nueva clase para el header fijo */
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 56px; /* Altura aproximada del header de la imagen */
+        background-color: var(--navbar-blue, #0b1a3d); 
+        z-index: 50;
+        align-items: center;
+        padding: 0 1rem;
+    }
+    
+    /* Ocultar el contenido de la barra lateral que se muestra en el header fijo (si es duplicado) */
+    .sidebar .p-4.py-3 {
+        display: none;
+    }
+
+    /* Mover el contenido principal hacia abajo para que no quede debajo del header fijo */
+    #main-content {
+        padding-top: 56px !important; /* Ajusta según la altura de tu top-nav-mobile */
+        margin-left: 0 !important; /* Deshacer el margen de desktop */
+    }
+
+    /* Ocultar el botón del menú móvil en el top-nav normal (ya está en el header fijo) */
+    #sidebar-toggle-mobile {
+        display: none;
+    }
+    
+    /* --- 2. LAYOUT DEL MAIN CONTENT (Reordenamiento/Apilamiento) --- */
+
+    /* La sección de los 6 cards necesita 2 columnas */
+    .grid.xl\:grid-cols-6 {
+        /* Sobreescribe las 6 columnas de desktop a 2 en móvil */
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important; 
+        gap: 8px !important; /* Reducir el espacio entre cards */
+    }
+    
+    /* Asegurar que las metric-card sean bloques y tengan el texto a la izquierda como en la imagen */
+    .metric-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+        text-align: left;
+    }
+    .metric-card .text-xl {
+        /* Mueve el número (1, 19, etc.) debajo del título */
+        order: 3; 
+        margin-top: 0.25rem;
+    }
+    .metric-card .text-xs {
+        /* Mueve el título (Usuarios, Productos) al tope */
+        order: 2;
+    }
+    .metric-card .metric-icon-bg {
+        order: 1;
+        margin-bottom: 0.5rem;
+    }
+    
+
+    /* --- 3. BARRA DE BÚSQUEDA Y BOTONES --- */
+
+    /* Ocultar la barra de búsqueda grande del top-nav (la imagen solo muestra una búsqueda corta) */
+    .top-nav .relative.flex-grow.max-w-lg {
+        display: none !important;
+    }
+
+    /* Reorganizar los botones en el top-nav (Abierto, Instalar, Tienda, QR, Admin) */
+    .top-nav {
+        /* Hace que la barra de búsqueda y los botones se apilen */
+        flex-direction: column; 
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    /* Ocultar elementos de acción de la segunda línea de botones que no se ven o no deben estar */
+    .top-nav .flex.items-center.space-x-3.text-sm {
+        display: grid; /* Usar grid para un layout de 3x2, como la imagen */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+        margin-top: 5px;
+    }
+    
+    /* Ocultar los botones de texto y dejar solo el ícono para ahorrar espacio */
+    .top-nav .flex.items-center.space-x-1 span {
+        display: none !important; 
+    }
+    /* Asegurar que el botón de Tienda y Generar QR se muestren en la segunda fila */
+    .top-nav .flex.items-center.space-x-3 button {
+        /* Hace que todos los botones ocupen el ancho de columna */
+        justify-content: center; 
+    }
+    
+    /* --- 4. TABLAS Y GRÁFICOS (Apilamiento y Ocultación de columnas) --- */
+    
+    /* Apilar todas las secciones (Cards, Gráficos, Tablas) */
+    .grid.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+    
+    /* Ocultar la columna 'Rol' de la tabla de usuarios */
+    .data-table th:nth-child(4),
+    .data-table td:nth-child(4) {
+        display: none; 
+    }
+    
+    /* Ajustar padding de tabla para móvil */
+    .data-table th, .data-table td {
+        padding: 0.5rem 0.5rem;
+        font-size: 11px;
+    }
+}

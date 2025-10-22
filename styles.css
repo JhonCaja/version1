@@ -1,0 +1,101 @@
+/* Estilos personalizados */
+/* Imagen de fondo del banner inspirada en la última captura (zapato de neón) */
+.banner-bg {
+    background-image: url('https://placehold.co/1200x600/000000/F0F0F0?text=EL+FUTURO+DEL+RENDIMIENTO');
+    background-size: cover;
+    background-position: center;
+}
+.bottom-nav-shadow {
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+}
+#whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    z-index: 50;
+}
+
+#side-menu {
+    transition: transform 0.3s ease-in-out;
+}
+/* Ocultar scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+/* Grid de 2 columnas para el catálogo (vista 'Todo') */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(45%, 1fr)); /* 2 columnas en móvil */
+    gap: 1rem;
+}
+@media (min-width: 640px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas en tablet */
+    }
+}
+@media (min-width: 1024px) {
+    /* En desktop, la cuadrícula se ajusta al espacio restante junto al filtro lateral */
+    .product-grid-catalog { 
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+/* Estilo específico para la tarjeta de producto de 2 columnas */
+.product-card-grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+/* Estilo para slider horizontal */
+.horizontal-slider {
+    display: flex;
+    overflow-x: scroll;
+    gap: 1rem;
+    padding-bottom: 10px; /* Espacio para la sombra */
+    scroll-snap-type: x mandatory;
+}
+.slider-item {
+    flex: 0 0 80%; /* Ocupa 80% de ancho en móvil */
+    scroll-snap-align: start;
+    max-width: 300px;
+}
+@media (min-width: 640px) {
+    .slider-item {
+        flex: 0 0 30%; /* Más en desktop */
+    }
+}
+/* Estilo para la vista de chat simulado */
+#chat-container {
+    min-height: calc(100vh - 120px); /* Ajuste para que el chat ocupe casi toda la pantalla */
+    background-color: #f7f7f7; /* Fondo más claro para la vista de chat */
+    padding: 0; /* Quitamos el padding del main para que ocupe todo */
+}
+/* Ocultar el footer de escritorio en móvil por defecto */
+#main-footer {
+    display: none;
+}
+@media (min-width: 1024px) {
+    #main-footer {
+        display: block;
+    }
+}
+
+/* Estilo para hacer que el range input se vea mejor (opcional) */
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  border: 1px solid #0A4A8E;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #1669C1;
+  cursor: pointer;
+  margin-top: -8px; /* Offset the thumb to center it */
+  box-shadow: 0 0 0 4px rgba(10, 74, 142, 0.3);
+}
+
+input[type=range]:focus {
+  outline: none;
+}
